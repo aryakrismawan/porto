@@ -13,6 +13,7 @@ import {
   Minimize2,
   Image as ImageIcon,
   MousePointerClick,
+  ArrowUpRight,
 } from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
 
@@ -29,7 +30,11 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({
   onBack,
 }) => {
   const [viewport, setViewport] = useState<ViewportSize>("desktop");
-  const [previewMode, setPreviewMode] = useState<PreviewMode>("live");
+  // Sites that block iframes (X-Frame-Options: DENY) open on the screenshot instead
+  const canEmbed = project.embeddable !== false;
+  const [previewMode, setPreviewMode] = useState<PreviewMode>(
+    canEmbed ? "live" : "image"
+  );
   const [isExpanded, setIsExpanded] = useState(false);
   const [iframeKey, setIframeKey] = useState(0);
   const [isIframeLoading, setIsIframeLoading] = useState(true);
@@ -104,7 +109,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-semibold text-sm tracking-wider uppercase transition-all shadow-md shadow-zinc-300 cursor-pointer"
             >
-              <Globe className="w-4 h-4" /> Open in New Tab
+              <Globe className="w-4 h-4" /> Open Live Demo
             </a>
           </div>
         </div>
@@ -147,6 +152,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({
             <div className="flex items-center gap-2 flex-wrap">
               {/* Live vs Static Screenshot Toggle */}
               <div className="inline-flex items-center p-1 rounded-xl bg-zinc-200/70 border border-zinc-300/60">
+                {canEmbed ? (
                 <button
                   type="button"
                   onClick={() => setPreviewMode("live")}
@@ -159,6 +165,19 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({
                   <MousePointerClick className="w-3.5 h-3.5" />
                   <span>Live</span>
                 </button>
+                ) : (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="This site can't be embedded, so it opens in a new tab"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold text-zinc-600 hover:text-zinc-900 transition-all cursor-pointer"
+                  >
+                    <MousePointerClick className="w-3.5 h-3.5" />
+                    <span>Live</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                )}
                 <button
                   type="button"
                   onClick={() => setPreviewMode("image")}
@@ -282,6 +301,24 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({
                       : "object-cover object-top"
                   }`}
                 />
+                {!canEmbed && (
+                  <div className="absolute inset-x-0 bottom-6 flex justify-center px-4">
+                  <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 px-4 py-3 rounded-2xl bg-zinc-900/90 backdrop-blur-md shadow-2xl">
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-zinc-100 text-zinc-900 font-semibold text-sm shadow-lg transition-colors cursor-pointer"
+                    >
+                      <Globe className="w-4 h-4" /> Open Live Demo
+                      <ArrowUpRight className="w-4 h-4 opacity-60" />
+                    </a>
+                    <span className="text-xs text-white/80">
+                      This site can't be embedded here, so it opens in a new tab.
+                    </span>
+                  </div>
+                  </div>
+                )}
               </div>
             )}
           </div>

@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240">
-  <rect x="40" y="70" width="100" height="100" rx="50" fill="#18181b"/>
-  <path d="M66 104a14 14 0 0 1 14-14h40a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14H92l-16 14v-14a14 14 0 0 1-10-13z" fill="#fff" transform="translate(-10 -4)"/>
-  <text x="164" y="128" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="44" font-weight="700" fill="#18181b">LKY·AI</text>
-  <text x="166" y="160" font-family="Fira Code, monospace" font-size="15" letter-spacing="2" fill="#71717a">HISTORICAL PERSONA CHAT</text>
-</svg>

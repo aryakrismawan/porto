@@ -1,7 +1,7 @@
 import rmbImage from "@/assets/rmb.png";
 import megsLogo from "@/assets/logo hitam.png";
-import kprAgentLogo from "@/assets/kpr-agent99.svg";
-import lkyAiLogo from "@/assets/lky-ai.svg";
+import kprAgentShot from "@/assets/kpr-agent99.png";
+import lkyAiShot from "@/assets/lky-ai.png";
 
 export interface ProjectItem {
   id: number;
@@ -14,6 +14,8 @@ export interface ProjectItem {
   imageFit?: "cover" | "contain";
   tech: string[];
   liveUrl: string;
+  /** false when the site blocks iframes (X-Frame-Options / frame-ancestors) */
+  embeddable?: boolean;
   githubUrl?: string;
   overview: string;
   keyInsight: string[];
@@ -29,10 +31,11 @@ export const projectsData: ProjectItem[] = [
     category: "AI Web App",
     description:
       "A web console for creating, running, and monitoring AI-driven outbound campaigns.",
-    image: kprAgentLogo,
-    imageFit: "contain",
+    image: kprAgentShot,
+    imageFit: "cover",
     tech: ["AI Agents", "LLM", "Web Dashboard", "Authentication"],
     liveUrl: "https://arya.socialyze.me/login",
+    embeddable: false,
     overview:
       "KPR Agent99 is a campaign console where AI agents handle outbound outreach. Teams sign in, set up campaigns, and track their progress from a single dashboard.",
     keyInsight: [
@@ -54,8 +57,8 @@ export const projectsData: ProjectItem[] = [
     category: "AI · RAG",
     description:
       "A streaming chat app that answers in Lee Kuan Yew's voice, grounded in 73 cited documents through a custom hybrid RAG pipeline.",
-    image: lkyAiLogo,
-    imageFit: "contain",
+    image: lkyAiShot,
+    imageFit: "cover",
     tech: [
       "Next.js 15",
       "React 19",
@@ -69,6 +72,7 @@ export const projectsData: ProjectItem[] = [
       "Cloudflare",
     ],
     liveUrl: "https://lky-ai-arya.socialyze.me/",
+    embeddable: false,
     overview:
       "LKY·AI is a historical persona chat built on a custom RAG pipeline, without LangChain or LlamaIndex. A Next.js frontend streams answers from a FastAPI backend over Server-Sent Events. Each question goes through query analysis and hybrid retrieval (ChromaDB vectors + BM25, merged with Reciprocal Rank Fusion) over 1,086 chunks from 45 primary transcripts (National Archives of Singapore) and 28 Wikipedia articles. After generation, grounding checks validate citations, verify quotations word for word, and flag post-2015 claims. The model layer is provider-agnostic: Anthropic, OpenAI-compatible, or an extractive fallback with no model.",
     keyInsight: [
