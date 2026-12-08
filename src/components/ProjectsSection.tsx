@@ -35,7 +35,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
     [totalSlides]
   );
 
-  // Automatic slide progression from RMB to MEGS (pauses on hover)
+  // Auto-advance slides (pauses on hover)
   useEffect(() => {
     if (isPaused || totalSlides <= 1) return;
     const timer = window.setInterval(() => {
@@ -66,7 +66,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
     if (onSelectProject) {
       onSelectProject(projectId);
     } else {
-      window.location.hash = `/proyek/${projectId}`;
+      window.location.hash = `/project/${projectId}`;
     }
   };
 
@@ -91,7 +91,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
   return (
     <section
-      id="proyek"
+      id="projects"
       className="relative snap-center min-h-screen py-20 sm:py-24 px-6 sm:px-10 lg:px-16 xl:px-20 bg-white border-t border-zinc-200/80 flex flex-col justify-center overflow-hidden"
     >
       {/* Subtle radial spotlight when section is centered/highlighted */}
@@ -117,10 +117,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           <div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-50 border border-zinc-200 text-zinc-600 text-xs font-medium mb-4 tracking-[0.25em] uppercase shadow-2xs">
               <Layers className="w-3.5 h-3.5 text-zinc-900" />
-              Portofolio Interaktif
+              Portfolio
             </div>
             <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extralight tracking-tight text-zinc-900 font-['Plus_Jakarta_Sans']">
-              Proyek & <span className="font-semibold text-zinc-900">Karya Terbaru</span>
+              Recent <span className="font-semibold text-zinc-900">Projects</span>
             </h2>
           </div>
 
@@ -135,8 +135,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             <button
               type="button"
               onClick={() => paginate(-1)}
-              aria-label="Proyek Sebelumnya"
-              title="Proyek Sebelumnya"
+              aria-label="Previous project"
+              title="Previous project"
               className="group flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-zinc-300 bg-white text-zinc-700 transition-all duration-300 hover:border-zinc-900 hover:bg-zinc-900 hover:text-white active:scale-95 shadow-sm cursor-pointer"
             >
               <ArrowLeft className="w-5 h-5 transition-transform duration-300 group-hover:-translate-x-0.5" />
@@ -145,8 +145,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             <button
               type="button"
               onClick={() => paginate(1)}
-              aria-label="Proyek Selanjutnya"
-              title="Proyek Selanjutnya"
+              aria-label="Next project"
+              title="Next project"
               className="group flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-zinc-300 bg-white text-zinc-700 transition-all duration-300 hover:border-zinc-900 hover:bg-zinc-900 hover:text-white active:scale-95 shadow-sm cursor-pointer"
             >
               <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -216,7 +216,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   {/* Hover Overlay Badge */}
                   <div className="absolute inset-0 bg-zinc-900/0 group-hover:bg-zinc-900/10 transition-colors duration-300 flex items-end justify-end p-4">
                     <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-zinc-900/90 text-white text-xs font-medium opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-lg">
-                      Buka Detail & Live Web <ArrowUpRight className="w-3.5 h-3.5" />
+                      View Details <ArrowUpRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
                 </div>
@@ -229,7 +229,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 {/* Index + Category Eyebrow */}
                 <div className="flex items-center gap-3 mb-4">
                   <span className="px-3 py-1 rounded-full bg-zinc-900 text-white text-xs font-mono font-semibold">
-                    PROYEK {formattedIndex}
+                    PROJECT {formattedIndex}
                   </span>
                   <span className="text-xs font-medium tracking-[0.2em] text-zinc-500 uppercase">
                     {activeProject.category}
@@ -252,7 +252,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 {/* Tech Stack Pills */}
                 <div className="mb-8">
                   <p className="text-[11px] font-mono tracking-[0.2em] text-zinc-400 uppercase mb-3">
-                    Teknologi Utama
+                    Tech Stack
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {activeProject.tech.map((techItem, idx) => (
@@ -274,7 +274,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   onClick={() => handleDetailClick(activeProject.id)}
                   className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-semibold text-sm transition-all shadow-md shadow-zinc-300/80 cursor-pointer group"
                 >
-                  <span>Detail Proyek</span>
+                  <span>View Project</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </button>
 
@@ -285,7 +285,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white hover:bg-zinc-100 border border-zinc-200 text-zinc-800 font-semibold text-sm transition-all shadow-2xs cursor-pointer"
                 >
                   <Globe className="w-4 h-4" />
-                  <span>Kunjungi Website</span>
+                  <span>Visit Website</span>
                   <ArrowUpRight className="w-4 h-4 opacity-60" />
                 </a>
               </div>
@@ -310,7 +310,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   }`}
                 >
                   <span className="text-xs font-mono font-bold text-zinc-400">
-                    0{idx + 1}
+                    {String(idx + 1).padStart(2, "0")}
                   </span>
                   <span className="text-xs sm:text-sm font-semibold truncate max-w-[180px] sm:max-w-[220px]">
                     {item.title}

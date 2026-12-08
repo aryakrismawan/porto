@@ -36,18 +36,18 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
     "Frontend & Web Development",
     "Software Engineering",
     "Internet of Things (IoT)",
-    "Pemrograman Mikrokontroler",
-    "Integrasi Sensor & REST API",
+    "Microcontroller Programming",
+    "Sensor & REST API Integration",
     "Responsive UI/UX Implementation",
   ];
 
   const softSkills = [
-    "Problem Solving & Analisis",
-    "Kolaborasi Tim (Teamwork)",
-    "Komunikasi Efektif",
-    "Manajemen Waktu & Proyek",
-    "Adaptabilitas Cepat",
-    "Berpikir Kritis & Detail",
+    "Problem Solving",
+    "Teamwork",
+    "Communication",
+    "Time & Project Management",
+    "Adaptability",
+    "Critical Thinking",
   ];
 
   const webTools = [
@@ -71,12 +71,12 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
     "MQTT & HTTP Protocol",
     "Firebase Realtime DB",
     "Blynk IoT",
-    "Sensor & Aktuator",
+    "Sensors & Actuators",
   ];
 
   return (
     <section
-      id="profil"
+      id="about"
       className="relative snap-center snap-always min-h-screen py-20 sm:py-24 px-6 sm:px-10 lg:px-16 xl:px-20 bg-zinc-50 border-t border-zinc-200/80 flex items-center overflow-hidden"
     >
       {/* Subtle radial spotlight when section is centered/highlighted */}
@@ -101,10 +101,10 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-zinc-200 text-zinc-700 text-xs font-mono mb-4 tracking-widest uppercase shadow-sm">
             <User className="w-3.5 h-3.5 text-zinc-900" />
-            Tentang Saya
+            About Me
           </div>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light tracking-tight text-zinc-900 font-['Plus_Jakarta_Sans']">
-            Membangun Solusi Digital dengan <span className="font-bold text-zinc-900">Presisi & Seni</span>
+            Building Digital Solutions with <span className="font-bold text-zinc-900">Precision & Craft</span>
           </h2>
           <motion.div
             initial={{ scaleX: 0 }}
@@ -152,7 +152,7 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
               }`}
             >
               <p className="text-xs font-mono tracking-[0.2em] text-zinc-400 uppercase mb-3.5">
-                Kontak & Media Sosial
+                Contact
               </p>
               <div className="flex flex-col gap-2.5">
                 {/* WhatsApp */}
@@ -246,10 +246,10 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
                   M. Arya Krismawan, S.Kom.
                 </h3>
                 <p className="text-zinc-600 leading-relaxed mb-3 text-sm sm:text-base lg:text-lg">
-                  Saya merupakan lulusan <strong className="text-zinc-900">Teknik Informatika</strong> dari <strong className="text-zinc-900">Universitas Muhammadiyah Sukabumi (UMMI)</strong> yang berfokus pada pengembangan aplikasi web modern serta rekayasa sistem <strong className="text-zinc-900">IoT & Mikrokontroler</strong>.
+                  An <strong className="text-zinc-900">Informatics Engineering</strong> graduate of <strong className="text-zinc-900">Universitas Muhammadiyah Sukabumi (UMMI)</strong>, focused on modern web development and <strong className="text-zinc-900">IoT & microcontroller</strong> systems.
                 </p>
                 <p className="text-zinc-500 leading-relaxed text-xs sm:text-sm lg:text-base">
-                  Selama masa studi, saya aktif mengembangkan produk dan inovasi bisnis melalui <strong className="text-zinc-800">Program Pembinaan Mahasiswa Wirausaha (P2MW)</strong>, serta dipercaya menjadi <strong className="text-zinc-800">Asisten Dosen pada mata kuliah Mikrokontroler dan IoT</strong> untuk membimbing praktikum perancangan perangkat keras dan pemrograman sistem tertanam.
+                  During my studies, I developed products through the <strong className="text-zinc-800">Student Entrepreneurship Program (P2MW)</strong> and served as a <strong className="text-zinc-800">Teaching Assistant for Microcontrollers and IoT</strong>, guiding hardware design and embedded programming labs.
                 </p>
               </div>
 
@@ -265,7 +265,7 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
                       <div>
                         <span className="block leading-none">Hard Skills</span>
                         <span className="text-[11px] font-mono font-normal text-zinc-400 uppercase tracking-wider">
-                          Keahlian Teknis
+                          Technical
                         </span>
                       </div>
                     </div>
@@ -291,7 +291,7 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
                       <div>
                         <span className="block leading-none">Soft Skills</span>
                         <span className="text-[11px] font-mono font-normal text-zinc-400 uppercase tracking-wider">
-                          Interpersonal & Kerja
+                          Interpersonal
                         </span>
                       </div>
                     </div>
@@ -310,11 +310,11 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
                 </div>
               </div>
 
-              {/* 3. Tools & Teknologi (Web Development & IoT / Mikrokontroler) */}
+              {/* 3. Tools (Web & IoT) */}
               <div className="pt-6 border-t border-zinc-200">
                 <div className="flex items-center gap-2 mb-4 text-zinc-900 font-bold text-base sm:text-lg">
                   <Wrench className="w-5 h-5 text-zinc-900" />
-                  Tools & Teknologi yang Digunakan
+                  Tools & Technologies
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -322,7 +322,7 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
                   <div className="p-4 sm:p-5 rounded-2xl border border-zinc-200/90 bg-white">
                     <div className="flex items-center gap-2 mb-3 text-xs font-mono font-semibold uppercase tracking-wider text-zinc-500">
                       <Globe className="w-3.5 h-3.5 text-zinc-900" />
-                      Pengembangan Web
+                      Web Development
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {webTools.map((tool, idx) => (
@@ -340,7 +340,7 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
                   <div className="p-4 sm:p-5 rounded-2xl border border-zinc-200/90 bg-white">
                     <div className="flex items-center gap-2 mb-3 text-xs font-mono font-semibold uppercase tracking-wider text-zinc-500">
                       <Cpu className="w-3.5 h-3.5 text-zinc-900" />
-                      IoT & Mikrokontroler
+                      IoT & Microcontrollers
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {iotTools.map((tool, idx) => (

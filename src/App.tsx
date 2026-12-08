@@ -10,7 +10,7 @@ import aryaPhoto from "@/assets/arya_photo.png";
 
 export default function App() {
   const [selectedProjectId, setSelectedProjectId] = useState<number | null>(null);
-  const [activeSection, setActiveSection] = useState("beranda");
+  const [activeSection, setActiveSection] = useState("home");
 
   // Sync with URL hash for browser history, direct links, and back button support
   useEffect(() => {
@@ -44,7 +44,7 @@ export default function App() {
   useEffect(() => {
     if (selectedProjectId) return;
 
-    const sectionIds = ["beranda", "profil", "proyek"];
+    const sectionIds = ["home", "about", "projects"];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -76,15 +76,15 @@ export default function App() {
   };
 
   const handleSelectProject = (id: number) => {
-    window.location.hash = `/proyek/${id}`;
+    window.location.hash = `/project/${id}`;
     setSelectedProjectId(id);
   };
 
   const handleBackToProjects = () => {
-    window.location.hash = "proyek";
+    window.location.hash = "projects";
     setSelectedProjectId(null);
     setTimeout(() => {
-      const el = document.getElementById("proyek");
+      const el = document.getElementById("projects");
       if (el) {
         el.scrollIntoView({ behavior: "smooth", block: "center" });
       }
@@ -99,9 +99,9 @@ export default function App() {
   }
 
   const menuItems = [
-    { id: "beranda", label: "BERANDA", href: "#beranda" },
-    { id: "profil", label: "PROFIL", href: "#profil" },
-    { id: "proyek", label: "PROYEK", href: "#proyek" },
+    { id: "home", label: "HOME", href: "#home" },
+    { id: "about", label: "ABOUT", href: "#about" },
+    { id: "projects", label: "PROJECTS", href: "#projects" },
   ];
 
   // Render Main Portfolio (Light Mode with Magnetic Center Scroll & Motion)
@@ -155,7 +155,7 @@ export default function App() {
               key={item.id}
               type="button"
               onClick={() => scrollToSection(item.href)}
-              aria-label={`Ke bagian ${item.label}`}
+              aria-label={`Go to ${item.label}`}
               title={item.label}
               className="group relative flex items-center justify-center p-1 cursor-pointer"
             >
@@ -171,9 +171,9 @@ export default function App() {
         })}
       </aside>
 
-      {/* 1. Halaman Beranda (Editorial TeamMemberCard Fullscreen) */}
+      {/* 1. Home */}
       <section
-        id="beranda"
+        id="home"
         className="relative snap-center snap-always flex flex-col items-center justify-center min-h-screen w-full bg-white px-6 sm:px-10 lg:px-16 xl:px-20 py-12"
       >
         <div className="w-full max-w-screen-2xl mx-auto my-auto">
@@ -183,22 +183,22 @@ export default function App() {
             firstName="M. Arya"
             lastName="Krismawan"
             imageUrl={profileAvatar}
-            description="Lulusan Teknik Informatika yang berfokus pada pembuatan antarmuka web interaktif, berkinerja tinggi, dan responsif dengan pengalaman pengguna yang intuitif."
-            onCtaClick={() => scrollToSection("#profil")}
+            description="Informatics Engineering graduate building fast, responsive, and intuitive web interfaces."
+            onCtaClick={() => scrollToSection("#about")}
           />
         </div>
       </section>
 
-      {/* 2. Halaman Profil (Foto di kiri, Deskripsi di kanan) */}
+      {/* 2. About */}
       <ProfileSection
         avatarUrl={aryaPhoto}
-        isHighlighted={activeSection === "profil"}
+        isHighlighted={activeSection === "about"}
       />
 
-      {/* 3. Halaman Proyek (Interactive Showcase Slider) */}
+      {/* 3. Projects */}
       <ProjectsSection
         onSelectProject={handleSelectProject}
-        isHighlighted={activeSection === "proyek"}
+        isHighlighted={activeSection === "projects"}
       />
     </div>
   );

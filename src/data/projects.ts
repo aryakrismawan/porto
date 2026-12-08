@@ -1,5 +1,7 @@
 import rmbImage from "@/assets/rmb.png";
 import megsLogo from "@/assets/logo hitam.png";
+import kprAgentLogo from "@/assets/kpr-agent99.svg";
+import lkyAiLogo from "@/assets/lky-ai.svg";
 
 export interface ProjectItem {
   id: number;
@@ -13,62 +15,110 @@ export interface ProjectItem {
   tech: string[];
   liveUrl: string;
   githubUrl?: string;
-  deskripsi: string;
+  overview: string;
   keyInsight: string[];
   outcome: string[];
 }
 
 export const projectsData: ProjectItem[] = [
   {
+    id: 3,
+    slug: "kpr-agent99",
+    title: "KPR Agent99",
+    subtitle: "AI Outbound Campaign Console",
+    category: "AI Web App",
+    description:
+      "A web console for creating, running, and monitoring AI-driven outbound campaigns.",
+    image: kprAgentLogo,
+    imageFit: "contain",
+    tech: ["AI Agents", "LLM", "Web Dashboard", "Authentication"],
+    liveUrl: "https://arya.socialyze.me/login",
+    overview:
+      "KPR Agent99 is a campaign console where AI agents handle outbound outreach. Teams sign in, set up campaigns, and track their progress from a single dashboard.",
+    keyInsight: [
+      "Outbound work is repetitive, so most of it can be delegated to AI agents while people keep control of the campaign.",
+      "A one-click demo account lets visitors explore the console without signing up.",
+      "Secure, account-based access keeps each team's campaign data separate.",
+    ],
+    outcome: [
+      "One place to launch and monitor AI outbound campaigns.",
+      "Less manual effort spent on outreach.",
+      "Live, publicly accessible deployment with a demo login.",
+    ],
+  },
+  {
+    id: 4,
+    slug: "lky-ai",
+    title: "LKY·AI",
+    subtitle: "Lee Kuan Yew AI: An Interactive Historical Persona",
+    category: "AI Chat",
+    description:
+      "A chat app that simulates Lee Kuan Yew's perspective, with answers grounded in his archived speeches.",
+    image: lkyAiLogo,
+    imageFit: "contain",
+    tech: ["LLM", "RAG", "Chat UI", "REST API"],
+    liveUrl: "https://lky-ai-arya.socialyze.me/",
+    overview:
+      "LKY·AI lets users ask questions such as \"What makes a nation successful?\" and get answers in the voice of Lee Kuan Yew. Responses retrieve and cite archived speech transcripts, and the app clearly labels itself as an AI simulation.",
+    keyInsight: [
+      "Grounded: answers retrieve archived speech transcripts and cite them as sources.",
+      "Transparent: primary sources are kept separate from third-party accounts and AI analysis.",
+      "Bounded: views on events after 2015 are labelled as analysis or speculation.",
+    ],
+    outcome: [
+      "An engaging way to explore history and public policy through conversation.",
+      "Cited sources make answers verifiable.",
+      "Saved conversation history and suggested starter questions.",
+    ],
+  },
+  {
     id: 1,
     slug: "ramahmurahberkah",
     title: "RMB - Ramah Murah Berkah",
-    subtitle: "Platform E-Commerce & Toko Indonesia di Korea Selatan",
+    subtitle: "Indonesian Online Store in South Korea",
     category: "E-Commerce",
     description:
-      "Platform toko online dan katalog produk Indonesia untuk komunitas di Korea Selatan dengan navigasi interaktif, katalog lengkap, dan alur pemesanan yang responsif.",
+      "An online store and product catalog serving the Indonesian community in South Korea.",
     image: rmbImage,
     imageFit: "contain",
     tech: ["React", "TypeScript", "Tailwind CSS", "Vite", "Cloudflare"],
     liveUrl: "https://ramahmurahberkah.com",
-    githubUrl: "https://github.com",
-    deskripsi:
-      "Ramah Murah Berkah (RMB) adalah platform web e-commerce yang dirancang untuk mempermudah Warga Negara Indonesia (WNI) di Korea Selatan dalam mendapatkan produk nusantara secara daring. Platform ini menghadirkan pengalaman berbelanja yang praktis, transparan, dan terstruktur untuk berbagai kategori mulai dari bumbu masakan tradisional, makanan instan, hingga kebutuhan pokok sehari-hari.",
+    overview:
+      "Ramah Murah Berkah (RMB) helps Indonesians living in South Korea buy products from home online, from traditional spices and instant food to daily essentials.",
     keyInsight: [
-      "Mayoritas pengguna bertransaksi melalui smartphone di sela jam istirahat kerja, sehingga alur pemilihan produk hingga checkout harus dibuat seringkas mungkin tanpa formulir yang berbelit-belit.",
-      "Koneksi jaringan internasional antara Korea dan Indonesia menuntut optimasi bundle JavaScript serta caching pada edge network agar katalog dapat dimuat seketika tanpa jeda.",
-      "Kategorisasi produk lokal yang intuitif dan visual yang jelas terbukti langsung meningkatkan kepercayaan pelanggan dalam bertransaksi secara online.",
+      "Most customers shop on their phones during work breaks, so the path from product to checkout had to be as short as possible.",
+      "Traffic between Korea and Indonesia required a small JavaScript bundle and edge caching to keep the catalog fast.",
+      "Clear product categories and visuals built customer trust in ordering online.",
     ],
     outcome: [
-      "Peningkatan kecepatan dan kemudahan pemesanan produk nusantara bagi komunitas diaspora Indonesia di Korea Selatan.",
-      "Kecepatan muat halaman rata-rata di bawah 1.5 detik berkat pemanfaatan edge network Cloudflare.",
-      "Pengalaman pengguna yang responsif, stabil, dan konsisten di seluruh tipe perangkat mobile maupun desktop.",
+      "Faster, easier ordering for the Indonesian community in South Korea.",
+      "Average page load under 1.5 seconds on Cloudflare's edge network.",
+      "Consistent experience on mobile and desktop.",
     ],
   },
   {
     id: 2,
     slug: "megs-web",
     title: "MEGS Web",
-    subtitle: "Aplikasi Web Interaktif & Showcase Digital",
+    subtitle: "Interactive Web App & Digital Showcase",
     category: "Web Application",
     description:
-      "Aplikasi web interaktif dengan performa optimal, antarmuka modern, dan pengalaman pengguna yang halus dihosting di jaringan global Cloudflare Pages.",
+      "A fast, modern web app showcasing products and services, hosted on Cloudflare Pages.",
     image: megsLogo,
     imageFit: "contain",
     tech: ["React", "TypeScript", "Tailwind CSS", "Vite", "Cloudflare Pages"],
     liveUrl: "https://megs-web.pages.dev/",
-    githubUrl: "https://github.com",
-    deskripsi:
-      "MEGS Web merupakan aplikasi web modern yang dibangun untuk menghadirkan pengalaman visual interaktif berkecepatan tinggi. Menggabungkan arsitektur frontend berbasis React dan TypeScript dengan styling Tailwind CSS murni, situs ini dirancang dengan standar kualitas tinggi untuk menampilkan informasi produk dan layanan secara profesional.",
+    overview:
+      "MEGS Web presents products and services through a fast, interactive interface built with React, TypeScript, and Tailwind CSS.",
     keyInsight: [
-      "Penerapan konsep dark glassmorphism memerlukan hierarki kontras yang presisi agar visual tetap elegan tanpa mengorbankan kenyamanan membaca.",
-      "Arsitektur komponen modular dan type-safe mempermudah pemeliharaan jangka panjang serta ekspansi fitur di masa mendatang.",
-      "Deployment terintegrasi dengan Cloudflare Pages menghasilkan waktu Time to First Byte (TTFB) global yang konsisten sangat rendah.",
+      "A dark glassmorphism style needed careful contrast to stay readable.",
+      "Modular, type-safe components keep the code easy to maintain and extend.",
+      "Deploying on Cloudflare Pages gives a consistently low Time to First Byte worldwide.",
     ],
     outcome: [
-      "Skor performa dan aksesibilitas Google Lighthouse mencapai 95+ di seluruh pengujian.",
-      "Waktu respon antarmuka instan dengan transisi visual yang halus pada 60fps.",
-      "Kode yang bersih, terstruktur, dan siap dikembangkan lebih lanjut dengan standar industri frontend terkini.",
+      "Lighthouse performance and accessibility scores of 95+.",
+      "Smooth 60fps transitions.",
+      "Clean, well-structured code ready for new features.",
     ],
   },
 ];

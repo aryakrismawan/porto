@@ -25,7 +25,7 @@ const DestinationCard = React.forwardRef<HTMLDivElement, DestinationCardProps>(
       stats,
       href = "#",
       themeColor,
-      buttonText = "Detail Proyek",
+      buttonText = "View Project",
       onCardClick,
       ...props
     },

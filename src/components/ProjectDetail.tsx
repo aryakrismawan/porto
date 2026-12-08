@@ -68,7 +68,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({
             className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white hover:bg-zinc-900 border border-zinc-200 text-zinc-700 hover:text-white transition-all cursor-pointer font-medium text-sm shadow-sm group"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-            <span>Kembali ke Daftar Proyek</span>
+            <span>Back to Projects</span>
           </button>
 
           <span className="text-xs font-mono tracking-[0.25em] text-zinc-400 uppercase hidden sm:inline">
@@ -104,7 +104,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-semibold text-sm tracking-wider uppercase transition-all shadow-md shadow-zinc-300 cursor-pointer"
             >
-              <Globe className="w-4 h-4" /> Buka di Tab Baru
+              <Globe className="w-4 h-4" /> Open in New Tab
             </a>
           </div>
         </div>
@@ -125,8 +125,8 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({
                 <button
                   type="button"
                   onClick={handleReloadIframe}
-                  title="Muat Ulang Web"
-                  aria-label="Muat Ulang Web"
+                  title="Reload"
+                  aria-label="Reload"
                   className="p-1.5 rounded-lg bg-white hover:bg-zinc-200/80 border border-zinc-200 text-zinc-600 hover:text-zinc-900 transition-colors cursor-pointer shrink-0"
                 >
                   <RotateCw
@@ -157,7 +157,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({
                   }`}
                 >
                   <MousePointerClick className="w-3.5 h-3.5" />
-                  <span>Live Interaktif</span>
+                  <span>Live</span>
                 </button>
                 <button
                   type="button"
@@ -169,7 +169,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({
                   }`}
                 >
                   <ImageIcon className="w-3.5 h-3.5" />
-                  <span>Gambar</span>
+                  <span>Image</span>
                 </button>
               </div>
 
@@ -179,8 +179,8 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({
                   <button
                     type="button"
                     onClick={() => setViewport("desktop")}
-                    title="Tampilan Desktop"
-                    aria-label="Tampilan Desktop"
+                    title="Desktop view"
+                    aria-label="Desktop view"
                     className={`p-1.5 rounded-lg transition-all cursor-pointer ${
                       viewport === "desktop"
                         ? "bg-white text-zinc-900 shadow-xs"
@@ -192,8 +192,8 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({
                   <button
                     type="button"
                     onClick={() => setViewport("tablet")}
-                    title="Tampilan Tablet (768px)"
-                    aria-label="Tampilan Tablet"
+                    title="Tablet view (768px)"
+                    aria-label="Tablet view"
                     className={`p-1.5 rounded-lg transition-all cursor-pointer ${
                       viewport === "tablet"
                         ? "bg-white text-zinc-900 shadow-xs"
@@ -205,8 +205,8 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({
                   <button
                     type="button"
                     onClick={() => setViewport("mobile")}
-                    title="Tampilan Mobile (390px)"
-                    aria-label="Tampilan Mobile"
+                    title="Mobile view (390px)"
+                    aria-label="Mobile view"
                     className={`p-1.5 rounded-lg transition-all cursor-pointer ${
                       viewport === "mobile"
                         ? "bg-white text-zinc-900 shadow-xs"
@@ -222,8 +222,8 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({
               <button
                 type="button"
                 onClick={() => setIsExpanded((prev) => !prev)}
-                title={isExpanded ? "Perkecil Layar" : "Perbesar Layar"}
-                aria-label={isExpanded ? "Perkecil Layar" : "Perbesar Layar"}
+                title={isExpanded ? "Collapse" : "Expand"}
+                aria-label={isExpanded ? "Collapse" : "Expand"}
                 className="p-2 rounded-xl bg-white hover:bg-zinc-200/70 border border-zinc-200 text-zinc-700 transition-colors cursor-pointer"
               >
                 {isExpanded ? (
@@ -252,7 +252,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({
                   <div className="absolute inset-0 z-10 bg-white flex flex-col items-center justify-center gap-3 p-6 text-center">
                     <div className="w-10 h-10 rounded-full border-2 border-zinc-200 border-t-zinc-900 animate-spin" />
                     <p className="text-sm font-medium text-zinc-700">
-                      Menghubungkan ke situs asli {project.title}...
+                      Loading {project.title}...
                     </p>
                     <p className="text-xs text-zinc-400 font-mono">
                       {project.liveUrl}
@@ -287,16 +287,16 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({
           </div>
         </div>
 
-        {/* 3 Core Points: Deskripsi, Key Insight, Outcome */}
+        {/* Overview, Key Insights, Outcomes */}
         <div className="space-y-10 mb-16">
-          {/* 1. Deskripsi */}
+          {/* 1. Overview */}
           <section className="p-8 sm:p-10 rounded-3xl bg-white border border-zinc-200/90 shadow-sm">
             <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 mb-6 flex items-center gap-3">
               <FileText className="w-6 h-6 text-zinc-900" />
-              Deskripsi
+              Overview
             </h2>
             <p className="text-zinc-600 text-base sm:text-lg lg:text-xl leading-relaxed">
-              {project.deskripsi}
+              {project.overview}
             </p>
           </section>
 
@@ -304,7 +304,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({
           <section className="p-8 sm:p-10 rounded-3xl bg-white border border-zinc-200/90 shadow-sm">
             <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 mb-6 flex items-center gap-3">
               <Lightbulb className="w-6 h-6 text-zinc-900" />
-              Key Insight
+              Key Insights
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {project.keyInsight.map((insight, index) => (
@@ -313,7 +313,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({
                   className="p-6 rounded-2xl bg-zinc-50 border border-zinc-200/80 hover:border-zinc-400 transition-colors flex flex-col justify-between"
                 >
                   <div className="text-xs font-mono text-zinc-900 font-bold mb-3 tracking-widest uppercase">
-                    Insight 0{index + 1}
+                    Insight {String(index + 1).padStart(2, "0")}
                   </div>
                   <p className="text-zinc-600 text-sm sm:text-base leading-relaxed">
                     {insight}
@@ -327,7 +327,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({
           <section className="p-8 sm:p-10 rounded-3xl bg-white border border-zinc-200/90 shadow-sm">
             <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 mb-6 flex items-center gap-3">
               <TrendingUp className="w-6 h-6 text-zinc-900" />
-              Outcome
+              Outcomes
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {project.outcome.map((item, index) => (
@@ -351,14 +351,14 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({
             onClick={onBack}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-zinc-900 border border-zinc-200 text-zinc-700 hover:text-white transition-colors cursor-pointer text-sm font-medium shadow-sm"
           >
-            <ArrowLeft className="w-4 h-4" /> Kembali ke Daftar Proyek
+            <ArrowLeft className="w-4 h-4" /> Back to Projects
           </button>
 
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="text-xs text-zinc-500 hover:text-zinc-900 transition-colors cursor-pointer"
           >
-            Kembali ke Atas
+            Back to Top
           </button>
         </div>
       </div>

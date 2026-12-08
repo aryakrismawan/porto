@@ -11,7 +11,7 @@ const DestinationCardDemo = () => {
           stats="E-Commerce • Korea & Indo"
           href="#"
           themeColor="74 79% 35%"
-          buttonText="Detail Proyek"
+          buttonText="View Project"
         />
       </div>
       <div className="w-full max-w-[340px] h-[480px]">
@@ -22,7 +22,7 @@ const DestinationCardDemo = () => {
           stats="Web App • Cloudflare Pages"
           href="#"
           themeColor="210 70% 30%"
-          buttonText="Detail Proyek"
+          buttonText="View Project"
         />
       </div>
     </div>
