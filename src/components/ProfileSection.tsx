@@ -7,6 +7,7 @@ import {
   Wrench,
   Cpu,
   Globe,
+  BrainCircuit,
   ArrowUpRight,
   Mail,
 } from "lucide-react";
@@ -33,12 +34,16 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
   isHighlighted = false,
 }) => {
   const hardSkills = [
+    "AI Application Development",
+    "LLM Integration",
+    "RAG & Hybrid Search",
+    "Prompt Engineering",
+    "AI Evaluation & Testing",
+    "Backend & REST APIs",
     "Frontend & Web Development",
+    "Responsive UI/UX",
     "Software Engineering",
-    "Internet of Things (IoT)",
-    "Microcontroller Programming",
-    "Sensor & REST API Integration",
-    "Responsive UI/UX Implementation",
+    "IoT & Microcontroller Programming",
   ];
 
   const softSkills = [
@@ -48,10 +53,27 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
     "Time & Project Management",
     "Adaptability",
     "Critical Thinking",
+    "Attention to Detail",
+    "Teaching & Mentoring",
+    "Continuous Learning",
+  ];
+
+  const aiTools = [
+    "Python",
+    "FastAPI",
+    "Anthropic API",
+    "OpenAI API",
+    "ChromaDB",
+    "BM25",
+    "fastembed (ONNX)",
+    "SQLite",
+    "Docker",
+    "Cloudflare Workers",
   ];
 
   const webTools = [
     "React",
+    "Next.js",
     "TypeScript",
     "JavaScript (ES6+)",
     "Tailwind CSS",
@@ -103,9 +125,6 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
             <User className="w-3.5 h-3.5 text-zinc-900" />
             About Me
           </div>
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light tracking-tight text-zinc-900 font-['Plus_Jakarta_Sans']">
-            Building Digital Solutions with <span className="font-bold text-zinc-900">Precision & Craft</span>
-          </h2>
           <motion.div
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
@@ -123,7 +142,7 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
             whileInView={{ opacity: 1, x: 0, scale: 1 }}
             viewport={{ once: false, amount: 0.25 }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 xl:col-span-4 flex flex-col justify-between gap-6"
+            className="lg:col-span-5 xl:col-span-4 flex flex-col gap-6"
           >
             {/* Studio Portrait Card (2:3 orientation preserved) */}
             <div
@@ -246,7 +265,7 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
                   M. Arya Krismawan, S.Kom.
                 </h3>
                 <p className="text-zinc-600 leading-relaxed mb-3 text-sm sm:text-base lg:text-lg">
-                  An <strong className="text-zinc-900">Informatics Engineering</strong> graduate of <strong className="text-zinc-900">Universitas Muhammadiyah Sukabumi (UMMI)</strong>, focused on modern web development and <strong className="text-zinc-900">IoT & microcontroller</strong> systems.
+                  An <strong className="text-zinc-900">Informatics Engineering</strong> graduate of <strong className="text-zinc-900">Universitas Muhammadiyah Sukabumi (UMMI)</strong>, building <strong className="text-zinc-900">AI-powered applications</strong>, modern web apps, and <strong className="text-zinc-900">IoT & microcontroller</strong> systems. I work across the stack, from LLM and RAG pipelines in Python to fast, responsive interfaces in React and Next.js.
                 </p>
                 <p className="text-zinc-500 leading-relaxed text-xs sm:text-sm lg:text-base">
                   During my studies, I developed products through the <strong className="text-zinc-800">Student Entrepreneurship Program (P2MW)</strong> and served as a <strong className="text-zinc-800">Teaching Assistant for Microcontrollers and IoT</strong>, guiding hardware design and embedded programming labs.
@@ -310,7 +329,7 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
                 </div>
               </div>
 
-              {/* 3. Tools (Web & IoT) */}
+              {/* 3. Tools (AI, Web & IoT) */}
               <div className="pt-6 border-t border-zinc-200">
                 <div className="flex items-center gap-2 mb-4 text-zinc-900 font-bold text-base sm:text-lg">
                   <Wrench className="w-5 h-5 text-zinc-900" />
@@ -318,6 +337,24 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* AI & Backend Tools */}
+                  <div className="md:col-span-2 p-4 sm:p-5 rounded-2xl border border-zinc-200/90 bg-white">
+                    <div className="flex items-center gap-2 mb-3 text-xs font-mono font-semibold uppercase tracking-wider text-zinc-500">
+                      <BrainCircuit className="w-3.5 h-3.5 text-zinc-900" />
+                      AI & Backend
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {aiTools.map((tool, idx) => (
+                        <span
+                          key={idx}
+                          className="px-2.5 py-1 rounded-lg bg-zinc-100 hover:bg-zinc-900 text-zinc-700 hover:text-white text-xs font-medium transition-colors cursor-default"
+                        >
+                          {tool}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
                   {/* Web Development Tools */}
                   <div className="p-4 sm:p-5 rounded-2xl border border-zinc-200/90 bg-white">
                     <div className="flex items-center gap-2 mb-3 text-xs font-mono font-semibold uppercase tracking-wider text-zinc-500">

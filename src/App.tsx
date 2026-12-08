@@ -179,11 +179,11 @@ export default function App() {
         <div className="w-full max-w-screen-2xl mx-auto my-auto">
           <TeamMemberCard
             position="left"
-            jobPosition="Frontend & Web Developer"
+            jobPosition="AI & Web Developer"
             firstName="M. Arya"
             lastName="Krismawan"
             imageUrl={profileAvatar}
-            description="Informatics Engineering graduate building fast, responsive, and intuitive web interfaces."
+            description="Informatics Engineering graduate building AI-powered applications, from LLM and RAG pipelines to fast, responsive web interfaces."
             onCtaClick={() => scrollToSection("#about")}
           />
         </div>
